@@ -1,0 +1,273 @@
+{
+  "id": "demo",
+  "version": 1,
+  "brand": {
+    "name": "Maison Cèdre",
+    "tagline": "Objects for slow living, made in Lebanon",
+    "wordmark": "Maison Cèdre",
+    "description": "A concept store for ceramics, linen and small-batch home goods from Lebanese makers."
+  },
+  "theme": {
+    "mode": "both",
+    "colors": {
+      "light": {
+        "primary": "#1F2A24",
+        "accent": "#C2410C",
+        "background": "#F7F4EE",
+        "text": "#17150F",
+        "muted": "#5E5A52",
+        "surface": "#EFEAE1"
+      },
+      "dark": {
+        "primary": "#E9E2D3",
+        "accent": "#F07A3D",
+        "background": "#12130F",
+        "text": "#F2EEE6",
+        "muted": "#A9A396",
+        "surface": "#1C1D18"
+      }
+    },
+    "fonts": { "pair": "editorial", "headingCase": "normal", "headingTracking": "tight" },
+    "radius": "soft",
+    "buttonShape": "pill",
+    "buttonStyle": "solid",
+    "shadow": "soft",
+    "density": "comfortable"
+  },
+  "layout": {
+    "navbar": {
+      "variant": "classic",
+      "sticky": true,
+      "overHero": false,
+      "links": [
+        { "label": "Shop", "href": "/shop" },
+        { "label": "Ceramics", "href": "/collections/ceramics" },
+        { "label": "Linen", "href": "/collections/linen" },
+        { "label": "About", "href": "/about" }
+      ]
+    },
+    "footer": {
+      "variant": "columns",
+      "blurb": "Small-batch objects from Lebanese makers. Delivered across Lebanon.",
+      "columns": [
+        {
+          "title": "Shop",
+          "links": [
+            { "label": "All products", "href": "/shop" },
+            { "label": "New in", "href": "/collections/new-in" },
+            { "label": "Track an order", "href": "/track" }
+          ]
+        },
+        {
+          "title": "Help",
+          "links": [
+            { "label": "Shipping", "href": "/legal/shipping" },
+            { "label": "Returns", "href": "/legal/returns" },
+            { "label": "FAQ", "href": "/faq" },
+            { "label": "Contact", "href": "/contact" }
+          ]
+        },
+        {
+          "title": "Legal",
+          "links": [
+            { "label": "Privacy", "href": "/legal/privacy" },
+            { "label": "Terms", "href": "/legal/terms" }
+          ]
+        }
+      ]
+    },
+    "announcementBar": {
+      "enabled": true,
+      "messages": ["Free delivery in Beirut over $75", "Cash on delivery everywhere in Lebanon"],
+      "link": { "label": "Shop new in", "href": "/collections/new-in" }
+    }
+  },
+  "pages": {
+    "home": {
+      "enabled": true,
+      "seo": {
+        "title": "Maison Cèdre: ceramics, linen and home goods",
+        "description": "Small-batch ceramics, linen and home goods from Lebanese makers, delivered across Lebanon."
+      },
+      "sections": [
+        {
+          "id": "home-hero",
+          "type": "hero",
+          "variant": "split",
+          "props": {
+            "eyebrow": "Autumn collection",
+            "title": "Made slowly, by hand, in Lebanon.",
+            "subtitle": "Stoneware glazed in Jounieh, linen woven in Zgharta, oak turned in Baskinta.",
+            "image": "site/hero.svg",
+            "imageAlt": "Stoneware vase and bowls on a linen cloth",
+            "cta": { "label": "Shop the collection", "href": "/shop" },
+            "secondaryCta": { "label": "Our makers", "href": "/about" }
+          }
+        },
+        {
+          "id": "home-usps",
+          "type": "uspStrip",
+          "variant": "icons",
+          "props": {
+            "items": [
+              { "icon": "truck", "title": "Delivery across Lebanon", "text": "1–3 days, free in Beirut over $75" },
+              { "icon": "banknote", "title": "Cash on delivery", "text": "Pay in USD or LBP at the door" },
+              { "icon": "rotate-ccw", "title": "14-day returns", "text": "Unused items, original packaging" },
+              { "icon": "leaf", "title": "Small batches", "text": "Made by 12 independent makers" }
+            ]
+          }
+        },
+        {
+          "id": "home-new",
+          "type": "productRail",
+          "variant": "grid",
+          "props": {
+            "title": "New in",
+            "subtitle": "Fresh from the kiln and the loom",
+            "source": "new",
+            "limit": 8,
+            "cta": { "label": "View all", "href": "/shop" }
+          }
+        },
+        {
+          "id": "home-marquee",
+          "type": "marquee",
+          "variant": "ribbon",
+          "props": { "items": ["Stoneware", "Linen", "Olive wood", "Brass", "Hand-dyed", "Made in Lebanon"] }
+        },
+        {
+          "id": "home-collections",
+          "type": "collectionTiles",
+          "variant": "mosaic",
+          "props": { "title": "Shop by collection", "collectionSlugs": ["ceramics", "linen", "kitchen"] }
+        },
+        { "id": "home-about", "type": "about", "variant": "split", "props": {} },
+        { "id": "home-faq", "type": "faq", "variant": "accordion", "props": { "title": "Good to know" } },
+        {
+          "id": "home-newsletter",
+          "type": "newsletter",
+          "variant": "split",
+          "props": {
+            "title": "Letters from the studio",
+            "text": "New pieces, restocks and maker stories. One email a month.",
+            "buttonLabel": "Subscribe"
+          }
+        }
+      ]
+    },
+    "shop": {
+      "enabled": true,
+      "seo": { "title": "Shop all", "description": "Every piece in the Maison Cèdre collection." },
+      "sections": [{ "id": "shop-header", "type": "pageHeader", "variant": "simple", "props": { "title": "Shop all" } }]
+    },
+    "about": {
+      "enabled": true,
+      "seo": { "title": "About us", "description": "The makers and the story behind Maison Cèdre." },
+      "sections": [
+        { "id": "about-header", "type": "pageHeader", "variant": "simple", "props": { "title": "About us", "subtitle": "Twelve makers, one shop." } },
+        { "id": "about-story", "type": "about", "variant": "stacked", "props": {} },
+        { "id": "about-stats", "type": "stats", "variant": "cards", "props": {} }
+      ]
+    },
+    "contact": {
+      "enabled": true,
+      "seo": { "title": "Contact", "description": "Questions about an order or a piece? Write to us." },
+      "sections": [{ "id": "contact-main", "type": "contact", "variant": "split", "props": { "title": "Say hello" } }]
+    },
+    "faq": {
+      "enabled": true,
+      "seo": { "title": "FAQ", "description": "Delivery, payment, returns and care." },
+      "sections": [{ "id": "faq-main", "type": "faq", "variant": "columns", "props": { "title": "Frequently asked" } }]
+    }
+  },
+  "content": {
+    "about": {
+      "eyebrow": "Our story",
+      "title": "A shop for things that last",
+      "body": [
+        "Maison Cèdre started in a Mar Mikhael stairwell in 2019, selling a friend's bowls to neighbours.",
+        "Today we work with twelve independent makers across Lebanon. Every piece is made in small batches, so no two are quite the same."
+      ],
+      "image": "site/about.svg",
+      "imageAlt": "A potter's hands shaping clay on a wheel",
+      "cta": { "label": "Meet the makers", "href": "/about" }
+    },
+    "stats": [
+      { "value": "12", "label": "Independent makers" },
+      { "value": "4,800+", "label": "Orders delivered" },
+      { "value": "26", "label": "Districts we deliver to" }
+    ],
+    "faqs": [
+      { "question": "How long does delivery take?", "answer": "1–2 days in Beirut and 2–4 days elsewhere in Lebanon. Made-to-order pieces show their own lead time." },
+      { "question": "Can I pay in Lebanese pounds?", "answer": "Yes. Cash on delivery can be paid in USD or LBP at the rate shown on your order." },
+      { "question": "What if something arrives broken?", "answer": "Send us a photo within 48 hours and we will replace it or refund you in full." }
+    ]
+  },
+  "business": {
+    "address": { "street": "Armenia Street, Mar Mikhael", "city": "Beirut", "country": "Lebanon" },
+    "phone": "+961 1 555 010",
+    "email": "hello@maison-cedre.example",
+    "whatsapp": { "number": "+96171555010", "message": "Hi! I have a question about" },
+    "socials": [{ "platform": "instagram", "url": "https://instagram.com/example" }],
+    "timezone": "Asia/Beirut",
+    "legal": { "companyName": "Maison Cèdre SARL", "vatNumber": "123456-601" }
+  },
+  "currency": {
+    "primary": { "code": "USD" },
+    "secondary": { "enabled": true, "code": "LBP", "initialRate": 89500, "roundTo": 1000 }
+  },
+  "pricing": { "vat": { "rate": 0.11, "included": true }, "showCompareAt": true },
+  "inventory": { "defaultPolicy": "deny", "lowStockAt": 3, "showLowStockBelow": 5, "hideSoldOut": false },
+  "catalog": { "pageSize": 24, "defaultSort": "featured", "swatchOptions": ["Color", "Glaze"] },
+  "checkout": {
+    "guestCheckout": true,
+    "orderNumberPrefix": "MC",
+    "payments": {
+      "methods": ["cod", "transfer"],
+      "transfer": {
+        "instructions": ["Bank: Example Bank, Maison Cèdre SARL", "IBAN: LB00 0000 0000 0000 0000 0000 0000", "OMT / Wish Money: Maison Cèdre, +961 71 555 010"],
+        "holdHours": 48,
+        "reminderHours": 24
+      }
+    },
+    "cod": { "maxOrderTotal": 500, "maxOpenPerPhone": 2, "requireConfirmation": true }
+  },
+  "shipping": {
+    "delivery": {
+      "defaultFreeOver": 100,
+      "zones": [
+        { "id": "beirut", "name": "Beirut", "fee": 3, "freeOver": 75, "etaDays": [1, 2] },
+        { "id": "mount-lebanon", "name": "Mount Lebanon", "fee": 4, "etaDays": [1, 3] },
+        { "id": "north", "name": "North", "fee": 5, "etaDays": [2, 4] },
+        { "id": "south", "name": "South", "fee": 5, "etaDays": [2, 4] },
+        { "id": "bekaa", "name": "Bekaa", "fee": 5, "minimumOrder": 20, "etaDays": [2, 4] }
+      ]
+    },
+    "pickup": {
+      "address": "Armenia Street, Mar Mikhael, Beirut",
+      "instructions": "Ring the bell at the green door; the studio is on the first floor.",
+      "etaHours": [2, 24]
+    }
+  },
+  "invoices": { "prefix": "INV", "yearlyReset": true },
+  "features": { "wishlist": true, "reviews": true, "backInStock": true, "whatsappOrder": true, "newsletter": true, "cookieBanner": true },
+  "productPage": { "gallery": "thumbs-below", "sticky": true, "showSku": false },
+  "productCard": { "style": "minimal", "imageRatio": "4:5", "showSecondImageOnHover": true, "quickAdd": true },
+  "seo": {
+    "defaultDescription": "Small-batch ceramics, linen and home goods from Lebanese makers, delivered across Lebanon.",
+    "siteUrl": "https://demo.mesa-shop.example",
+    "ogImage": "site/og.svg",
+    "titleTemplate": "%s · Maison Cèdre",
+    "defaultTitle": "Maison Cèdre",
+    "locale": "en_US",
+    "noindex": true
+  },
+  "locale": { "language": "en", "direction": "ltr", "timeFormat": "12h" },
+  "legal": {
+    "privacy": { "title": "Privacy policy", "updated": "2026-11-24", "body": ["We collect only what we need to deliver your order: your name, phone, email and address.", "We never sell your data."] },
+    "terms": { "title": "Terms of sale", "updated": "2026-11-24", "body": ["Prices are in US dollars and include 11% VAT."] },
+    "returns": { "title": "Returns", "updated": "2026-11-24", "body": ["Unused items can be returned within 14 days of delivery in their original packaging."] },
+    "shipping": { "title": "Shipping", "updated": "2026-11-24", "body": ["We deliver across Lebanon in 1–4 days. Pickup is free from our Mar Mikhael studio."] },
+    "cookies": { "message": "We use cookies to keep your cart and, with your consent, to measure visits.", "acceptLabel": "Accept", "declineLabel": "Only essential" }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "demo-2",
+  "version": 1,
+  "brand": {
+    "name": "Volt Supply",
+    "tagline": "Sneakers and streetwear, dropped weekly",
+    "wordmark": "VOLT"
+  },
+  "theme": {
+    "mode": "dark",
+    "colors": {
+      "light": {
+        "primary": "#111111",
+        "accent": "#D4FF3A",
+        "background": "#FFFFFF",
+        "text": "#0A0A0A",
+        "muted": "#5C5C5C"
+      },
+      "dark": {
+        "primary": "#D4FF3A",
+        "accent": "#FF4D2E",
+        "background": "#0A0A0A",
+        "text": "#F5F5F5",
+        "muted": "#A3A3A3",
+        "surface": "#151515",
+        "border": "#2A2A2A"
+      }
+    },
+    "fonts": { "pair": "modern", "headingCase": "uppercase", "headingTracking": "normal" },
+    "radius": "sharp",
+    "buttonShape": "match",
+    "buttonStyle": "solid",
+    "shadow": "none",
+    "density": "compact"
+  },
+  "layout": {
+    "navbar": {
+      "variant": "centered",
+      "sticky": true,
+      "links": [
+        { "label": "New", "href": "/collections/new" },
+        { "label": "Sneakers", "href": "/categories/sneakers" },
+        { "label": "Apparel", "href": "/categories/apparel" },
+        { "label": "Brands", "href": "/brands" }
+      ]
+    },
+    "footer": { "variant": "minimal", "copyright": "Volt Supply" },
+    "announcementBar": { "enabled": true, "messages": ["New drop every Friday, 6 PM Beirut time"] }
+  },
+  "pages": {
+    "home": {
+      "enabled": true,
+      "seo": { "title": "Volt Supply: sneakers and streetwear", "description": "Sneakers and streetwear in Beirut. New drops every Friday." },
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "variant": "fullscreen",
+          "props": {
+            "eyebrow": "Drop 041",
+            "title": "Run the city.",
+            "subtitle": "The new runner colourways land Friday at 6 PM.",
+            "image": "site/hero.svg",
+            "imageAlt": "Neon runner sneaker on concrete",
+            "cta": { "label": "Shop the drop", "href": "/collections/new" },
+            "align": "center"
+          }
+        },
+        { "id": "ticker", "type": "marquee", "variant": "outline", "props": { "items": ["Free pickup in Hamra", "Cash on delivery", "Authentic only"] } },
+        { "id": "rail", "type": "productRail", "variant": "carousel", "props": { "title": "Just dropped", "source": "new", "limit": 10 } },
+        { "id": "brands", "type": "brandStrip", "variant": "marquee", "props": { "brandSlugs": "all" } },
+        { "id": "stats", "type": "stats", "variant": "inline", "props": {} }
+      ]
+    }
+  },
+  "content": {
+    "stats": [
+      { "value": "48h", "label": "Delivery in Beirut" },
+      { "value": "100%", "label": "Authentic" }
+    ]
+  },
+  "business": {
+    "address": { "street": "Hamra Street", "city": "Beirut", "country": "Lebanon" },
+    "phone": "+961 1 555 020",
+    "email": "hi@volt.example",
+    "timezone": "Asia/Beirut",
+    "legal": { "companyName": "Volt Supply SAL" }
+  },
+  "currency": { "primary": { "code": "USD" } },
+  "pricing": { "vat": { "rate": 0.11, "included": true } },
+  "checkout": {
+    "orderNumberPrefix": "V",
+    "payments": { "methods": ["cod"] },
+    "cod": { "maxOrderTotal": 400 }
+  },
+  "shipping": {
+    "pickup": { "address": "Hamra Street, Beirut", "etaHours": [1, 4] },
+    "delivery": { "zones": [{ "id": "beirut", "name": "Beirut", "fee": 4, "etaDays": [1, 2] }] }
+  },
+  "features": { "reviews": false, "cookieBanner": false },
+  "productCard": { "style": "overlay", "imageRatio": "1:1", "quickAdd": true },
+  "seo": {
+    "defaultDescription": "Sneakers and streetwear in Beirut. New drops every Friday.",
+    "siteUrl": "https://volt.mesa-shop.example",
+    "ogImage": "site/hero.svg",
+    "noindex": true
+  },
+  "locale": { "language": "en" }
+}

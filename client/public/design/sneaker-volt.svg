@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs>
+<linearGradient id="bg11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ECECEC"/><stop offset="1" stop-color="#DADADA"/></linearGradient>
+<radialGradient id="sh11" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="1000" fill="url(#bg11)"/>
+<rect y="720" width="800" height="280" fill="#000" opacity=".035"/>
+<defs><linearGradient id="s11" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1A1A1A"/><stop offset=".55" stop-color="#3A3A3A"/><stop offset="1" stop-color="#D4FF3A"/></linearGradient></defs>
+<ellipse cx="410" cy="700" rx="300" ry="39" fill="url(#sh11)"/>
+<path d="M120 640 C120 600 150 580 190 570 L330 520 C380 500 410 440 450 430 C520 415 560 470 600 500 C650 535 700 560 700 620 L700 650 C700 670 690 680 670 680 L150 680 C130 680 120 665 120 640 Z" fill="url(#s11)"/>
+<path d="M120 640 L700 640 L700 660 C700 675 690 682 670 682 L150 682 C130 682 120 670 120 655 Z" fill="#fff" opacity=".92"/>
+<path d="M360 520 L470 600 M400 500 L500 585 M440 480 L530 565" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+<path d="M200 600 C320 610 470 560 640 600" stroke="#D4FF3A" stroke-width="14" fill="none" stroke-linecap="round" opacity=".8"/>
+</svg>

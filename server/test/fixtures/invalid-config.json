@@ -1,0 +1,49 @@
+{
+  "id": "broken",
+  "brand": {
+    "name": "Broken"
+  },
+  "theme": {
+    "colors": {
+      "light": {
+        "primary": "#111111"
+      }
+    }
+  },
+  "seo": {
+    "siteUrl": "https://broken.example"
+  },
+  "business": {
+    "timezone": "Asia/Beirut",
+    "address": {
+      "street": "Main St",
+      "city": "Beirut",
+      "country": "Lebanon"
+    },
+    "legal": {
+      "companyName": "Broken SARL"
+    }
+  },
+  "currency": {
+    "primary": {
+      "code": "USD"
+    }
+  },
+  "pricing": {
+    "vat": {
+      "rate": 0.11,
+      "included": true
+    }
+  },
+  "checkout": {
+    "payments": {
+      "methods": [
+        "cod"
+      ]
+    },
+    "cod": {
+      "maxOrderTotal": 100
+    }
+  },
+  "shipping": {}
+}

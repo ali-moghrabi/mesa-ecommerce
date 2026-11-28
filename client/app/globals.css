@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * MESA design tokens.
+ * Colour, radius, shadow, density and type tokens are written per shop by
+ * config/generate-css.ts into a <style> tag in the root layout. Nothing here is a brand colour:
+ * the values below are only neutral fallbacks so a broken config still renders legibly.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-body-face), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-heading-face, var(--font-body-face)), ui-serif, Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  /* Admin sidebar (shadcn names, used by the screens ported from mesa-template). */
+  --color-sidebar: var(--card);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-accent: var(--secondary);
+  --color-sidebar-accent-foreground: var(--foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-button: var(--mesa-radius-button);
+
+  --shadow-card: var(--mesa-shadow-card);
+  --shadow-float: var(--mesa-shadow-float);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #111111;
+  --card: #f6f6f6;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #eeeeee;
+  --secondary-foreground: #111111;
+  --muted: #f6f6f6;
+  --muted-foreground: #5c5c5c;
+  --accent: #c2410c;
+  --accent-foreground: #ffffff;
+  --border: #e3e3e3;
+  --input: #cfcfcf;
+  --ring: #111111;
+  --radius: 0.5rem;
+  --mesa-radius-button: 0.5rem;
+  --mesa-shadow-card: none;
+  --mesa-shadow-float: 0 12px 40px -12px rgb(0 0 0 / 0.25);
+  --mesa-section-y: 4.5rem;
+  --mesa-section-y-lg: 7.5rem;
+  --mesa-heading-tracking: -0.02em;
+  --mesa-heading-case: none;
+
+  /* Semantic states are not brand colours, so they are fixed (tuned for both themes). */
+  --destructive: #c62828;
+  --destructive-foreground: #ffffff;
+  --success: #2e7d32;
+}
+
+.dark {
+  --destructive: #ef6461;
+  --destructive-foreground: #1b0a0a;
+  --success: #5cc26a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: var(--mesa-heading-tracking);
+    text-transform: var(--mesa-heading-case);
+    text-wrap: balance;
+    line-height: 1.05;
+    font-weight: 500;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* The admin is a work tool: plain UI type, whatever the shop's heading style. */
+  [data-admin] :is(h1, h2, h3, h4) {
+    font-family: var(--font-sans);
+    text-transform: none;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent), transparent 70%);
+  }
+}
+
+/* Page container: 16px gutter on phones, wider on desktop. */
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 88rem;
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 3rem;
+  }
+}
+
+/* Vertical section rhythm from theme.density. */
+@utility section-y {
+  padding-block: var(--mesa-section-y);
+  @media (width >= 64rem) {
+    padding-block: var(--mesa-section-y-lg);
+  }
+}
+
+/* Type scale: fluid display sizes, editorial feel. */
+@utility text-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 1.6rem + 5.2vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: calc(var(--mesa-heading-tracking) - 0.01em);
+}
+@utility text-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+  line-height: 1;
+}
+@utility text-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  line-height: 1.1;
+}
+@utility text-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@theme {
+  --animate-marquee: marquee var(--marquee-duration, 30s) linear infinite;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
